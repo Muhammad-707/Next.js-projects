@@ -1,0 +1,18 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#0b1e5b"/>
+    </linearGradient>
+  </defs>
+  <!-- синий квадрат с золотой каёмкой -->
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#bg)" stroke="#e0b64d" stroke-width="2"/>
+  <!-- здания -->
+  <path d="M13 35V19l7-4 7 4v16" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27 35V23l6-4 6 4v12" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- золотые окошки -->
+  <rect x="17" y="22" width="3" height="3" rx="0.7" fill="#e0b64d"/>
+  <rect x="20" y="27" width="3" height="3" rx="0.7" fill="#e0b64d"/>
+  <!-- земля -->
+  <line x1="9" y1="35" x2="41" y2="35" stroke="#e0b64d" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
