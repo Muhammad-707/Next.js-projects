@@ -1,0 +1,25 @@
+import { BackLink, Badge } from "@/components/ui";
+
+<BackLink />
+
+<div style={{ marginTop: 16, marginBottom: 8 }}>
+  <Badge category="other" />
+</div>
+
+# Саҳифаи MDX
+
+Ин саҳифа як файли **`.mdx`** аст (`app/docs/page.mdx`). Он Markdown ва JSX-ро
+дар як ҷо омехта мекунад.
+
+Услуби ҳамаи элементҳо аз файли `mdx-components.tsx` меояд — ин ҳамон конвенсияи
+22-юм аст, ки барои `@next/mdx` **ҲАТМӢ** мебошад.
+
+## Чӣ гуна кор мекунад?
+
+- `next.config.ts` бо `createMDX()` печонида шудааст
+- `pageExtensions` файлҳои `md`/`mdx`-ро дар бар мегирад
+- `mdx-components.tsx` компонентҳои `h1`, `p`, `code` ва ғайраро танзим мекунад
+
+Масалан, ин матни `код` ва ин сарлавҳаҳо ҳама аз рӯи услуби мо тарҳрезӣ шудаанд.
+
+[← Бозгашт ба саҳифаи асосӣ](/)
