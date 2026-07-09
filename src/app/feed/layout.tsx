@@ -1,7 +1,5 @@
 import { PageHeader } from "@/components/ui";
 
-// feed/layout.tsx — слоти @modal-ро дар паҳлӯи children render мекунад.
-// Модал бо роути интерсептӣ (.)photo кор мекунад.
 export default function FeedLayout({
   children,
   modal,

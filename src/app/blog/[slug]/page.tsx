@@ -1,14 +1,9 @@
 import { notFound } from "next/navigation";
 import { PageHeader, Card, Note, Pill } from "@/components/ui";
 
-// [slug] — Dynamic Segment. Қимат аз URL гирифта мешавад. Дар Next.js 15+
-// props-и `params` як Promise аст — бояд await шавад.
+export const dynamicParams = true;
+export const revalidate = 3600;
 
-// --- Route Segment Config (конвенсияи 22-юм) ---
-export const dynamicParams = true; // роутҳои берун аз generateStaticParams иҷозат
-export const revalidate = 3600; // ISR: ҳар 3600 сония аз нав тавлид шавад
-
-// Роутҳоро дар вақти build пешакӣ тавлид мекунад (SSG)
 export function generateStaticParams() {
   return [{ slug: "hello-world" }, { slug: "next-16" }];
 }
@@ -26,7 +21,7 @@ export default async function BlogPost({
   const { slug } = await params;
   const post = posts[slug];
 
-  if (!post) notFound(); // → not-found.tsx (404)
+  if (!post) notFound();
 
   return (
     <div data-testid="blog-post">

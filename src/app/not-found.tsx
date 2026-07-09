@@ -1,7 +1,5 @@
 import { BackLink } from "@/components/ui";
 
-// not-found.tsx — ҳангоми даъвати notFound() ё роути номавҷуд нишон дода мешавад.
-// Next.js коди ҳолати 404 бармегардонад.
 export default function NotFound() {
   return (
     <div data-testid="not-found" className="py-20 text-center">

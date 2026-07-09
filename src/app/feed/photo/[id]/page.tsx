@@ -1,7 +1,5 @@
 import { PageHeader, Card, Pill } from "@/components/ui";
 
-// URL: /feed/photo/[id] — саҳифаи ПУРРАИ расм. Ҳангоми кушодани мустақим ё
-// навигатсияи сахт (refresh) ин нишон дода мешавад (на модал).
 export default async function PhotoPage({
   params,
 }: {

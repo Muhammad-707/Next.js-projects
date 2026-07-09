@@ -1,6 +1,5 @@
 import { PageHeader, Card, Note, Pill } from "@/components/ui";
 
-// URL: /about  (гурӯҳи (marketing) ба роҳ дохил намешавад)
 export default function About() {
   return (
     <div data-testid="about">

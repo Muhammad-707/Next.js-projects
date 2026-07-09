@@ -1,10 +1,6 @@
 import { forbidden, unauthorized } from "next/navigation";
 import { PageHeader, Card, Note } from "@/components/ui";
 
-// Саҳифаи намоишӣ барои forbidden() ва unauthorized().
-//  /secure?role=guest → unauthorized() → unauthorized.tsx (401)
-//  /secure?role=user  → forbidden()    → forbidden.tsx (403)
-//  /secure?role=admin → мундариҷаи муҳофизатшуда (200)
 export default async function SecurePage({
   searchParams,
 }: {
@@ -12,8 +8,8 @@ export default async function SecurePage({
 }) {
   const { role } = await searchParams;
 
-  if (!role || role === "guest") unauthorized(); // ворид нашуда → 401
-  if (role !== "admin") forbidden(); // ворид шуда, вале беиҷозат → 403
+  if (!role || role === "guest") unauthorized();
+  if (role !== "admin") forbidden();
 
   return (
     <div data-testid="secure">

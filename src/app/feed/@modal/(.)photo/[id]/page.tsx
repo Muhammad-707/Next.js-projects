@@ -1,8 +1,5 @@
 import Link from "next/link";
 
-// (.)photo — Intercepting Route. (.) сегментҳои ҲАМСАТҲро интерсепт мекунад.
-// Ҳангоми навигатсияи нарм аз /feed ба /feed/photo/[id] ин модал ба ҷои саҳифаи
-// пурра намоиш дода мешавад (URL иваз мешавад, контекст нигоҳ дошта мешавад).
 export default async function PhotoModal({
   params,
 }: {

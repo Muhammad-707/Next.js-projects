@@ -1,7 +1,5 @@
 import type { MDXComponents } from "mdx/types";
 
-// mdx-components.tsx — барои истифодаи @next/mdx дар App Router ҲАТМӢ аст.
-// Дар инҷо услуби ҳамаи элементҳои Markdown-ро бо Tailwind танзим мекунем.
 const components: MDXComponents = {
   h1: (props) => (
     <h1

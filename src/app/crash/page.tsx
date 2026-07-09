@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { PageHeader, Card, Note, Pill } from "@/components/ui";
 
-// Ин саҳифа қасдан хато мепартояд, то error.tsx (Error Boundary)-ро намоиш диҳад.
 export default function CrashPage() {
   const [boom, setBoom] = useState(false);
 

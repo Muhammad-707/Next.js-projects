@@ -1,10 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Системаи ягонаи дизайн — ҳамаи саҳифаҳо аз ин компонентҳо истифода мебаранд,
-// то намуди мувофиқ ва зебо дошта бошанд.
-
-// Рангҳо барои ҳар як категорияи конвенсия
 export const categories = {
   routing: { label: "Асоси Routing", ring: "ring-sky-400/30", text: "text-sky-300", dot: "bg-sky-400" },
   special: { label: "Ҳолати Махсус", ring: "ring-amber-400/30", text: "text-amber-300", dot: "bg-amber-400" },
@@ -17,7 +13,6 @@ export const categories = {
 
 export type Category = keyof typeof categories;
 
-// Нишони категория (ранга)
 export function Badge({ category }: { category: Category }) {
   const c = categories[category];
   return (
@@ -30,7 +25,6 @@ export function Badge({ category }: { category: Category }) {
   );
 }
 
-// Номи файлро ҳамчун "чип"-и monospace нишон медиҳад
 export function FileChip({ children }: { children: ReactNode }) {
   return (
     <code className="rounded-md bg-black/40 px-2 py-0.5 font-mono text-[13px] text-zinc-300 ring-1 ring-white/10">
@@ -39,7 +33,6 @@ export function FileChip({ children }: { children: ReactNode }) {
   );
 }
 
-// Корти асосӣ
 export function Card({
   children,
   className = "",
@@ -56,7 +49,6 @@ export function Card({
   );
 }
 
-// Сарлавҳаи саҳифа бо тавзеҳот ва badge-и категория
 export function PageHeader({
   title,
   subtitle,
@@ -83,7 +75,6 @@ export function PageHeader({
   );
 }
 
-// Тугмаи бозгашт ба асосӣ
 export function BackLink({ href = "/", label = "Бозгашт" }: { href?: string; label?: string }) {
   return (
     <Link
@@ -95,7 +86,6 @@ export function BackLink({ href = "/", label = "Бозгашт" }: { href?: stri
   );
 }
 
-// Қуттии эзоҳ (барои фаҳмондани конвенсия)
 export function Note({ children }: { children: ReactNode }) {
   return (
     <div className="rounded-xl border border-sky-400/20 bg-sky-400/[0.06] p-4 text-sm leading-6 text-sky-100/90">
@@ -104,7 +94,6 @@ export function Note({ children }: { children: ReactNode }) {
   );
 }
 
-// Тугмаи амал (link ё button-намуд)
 export function Pill({
   href,
   children,

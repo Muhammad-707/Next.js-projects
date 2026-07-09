@@ -1,7 +1,5 @@
 import { PageHeader } from "@/components/ui";
 
-// dashboard/layout.tsx — Parallel Routes. Слот @team ҳамчун prop мерасад ва дар
-// паҳлӯи `children` ҳамзамон render мешавад. Слотҳо ба URL таъсир намерасонанд.
 export default function DashboardLayout({
   children,
   team,

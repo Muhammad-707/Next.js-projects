@@ -1,11 +1,8 @@
-"use client"; // Error boundary-ҳо ҳатман бояд Client Component бошанд
+"use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
 
-// error.tsx — хатогиҳои ғайричашмдошти runtime-ро дар як сегмент дастгир мекунад.
-// Дар Next.js 16 барои барқарорсозӣ prop-и `unstable_retry` истифода мешавад
-// (пеш аз ин `reset` ном дошт).
 export default function Error({
   error,
   unstable_retry,

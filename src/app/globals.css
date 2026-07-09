@@ -12,7 +12,6 @@ html {
 body {
   color: #ededed;
   background-color: #05060a;
-  /* Дурахши мулоими ранга дар паси замина */
   background-image:
     radial-gradient(60rem 40rem at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
     radial-gradient(50rem 40rem at 100% 0%, rgba(217, 70, 239, 0.12), transparent 55%),
@@ -22,7 +21,6 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Скроллбари нозук */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;

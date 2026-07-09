@@ -1,6 +1,5 @@
 import { PageHeader, Card, Pill } from "@/components/ui";
 
-// URL: /contact
 export default function Contact() {
   return (
     <div data-testid="contact">

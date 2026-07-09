@@ -1,4 +1,3 @@
-// Мундариҷаи слоти @team барои URL /dashboard
 const team = [
   { name: "Алӣ", role: "Роҳбар" },
   { name: "Валӣ", role: "Дизайнер" },

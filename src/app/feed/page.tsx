@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { Note } from "@/components/ui";
 
-// URL: /feed. Клик кардани расм модалро мекушояд (навигатсияи нарм), вале кушодани
-// мустақими /feed/photo/1 саҳифаи пурраро нишон медиҳад.
 const photos = ["1", "2", "3", "4"];
 const colors = ["from-sky-500", "from-fuchsia-500", "from-emerald-500", "from-amber-500"];
 

@@ -3,9 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-// layout.tsx (Root Layout) — ҲАТМӢ. Танҳо root layout тегҳои <html> ва <body>-ро
-// муайян мекунад ва UI-и умумиро (навбари боло) дар бар мегирад. Дар навигатсия
-// ҳолати худро нигоҳ медорад (remount намешавад).
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
@@ -20,7 +17,6 @@ export default function RootLayout({
   return (
     <html lang="tg" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
       <body className="min-h-full antialiased">
-        {/* Навбари болоии часпак */}
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#05060a]/70 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <Link href="/" className="group flex items-center gap-3">
@@ -41,7 +37,6 @@ export default function RootLayout({
           </div>
         </header>
 
-        {/* template.tsx дар инҷо {children}-ро иҳота мекунад */}
         <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
 
         <footer className="mx-auto max-w-6xl px-6 py-10 text-center text-xs text-zinc-600">

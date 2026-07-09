@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
 
-// sitemap.ts — файли махсус, ки sitemap.xml-ро барои search engine-ҳо тавлид мекунад.
-// Дар роҳи /sitemap.xml дастрас мешавад.
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://example.com";
   return [

@@ -1,6 +1,3 @@
-// (marketing) — Route Group. Номи папка дар қавс аст, бинобар ин ба URL дохил
-// намешавад (/about, на /marketing/about). Барои гурӯҳбандии роутҳо ва тақсими
-// layout-ҳо истифода мешавад. Ин layout танҳо ба саҳифаҳои дохили гурӯҳ таъсир мекунад.
 export default function MarketingLayout({
   children,
 }: {

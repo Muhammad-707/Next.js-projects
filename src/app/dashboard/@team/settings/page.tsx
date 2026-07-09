@@ -1,4 +1,3 @@
-// Слоти @team барои URL /dashboard/settings
 export default function TeamSettings() {
   return (
     <div data-testid="team-settings" className="text-sm">

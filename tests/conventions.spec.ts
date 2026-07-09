@@ -1,20 +1,14 @@
 import { test, expect } from "@playwright/test";
 
-// Тестҳо барои ҲАМАИ 22 конвенсияи Next.js 16.
-// Ҳар як тест як конвенсияро тафтиш мекунад (аз рӯи data-testid, URL ё HTTP status).
-
-// ─────────────────────────── Асоси Routing ───────────────────────────
 test.describe("Асоси Routing", () => {
   test("page + layout + template дар саҳифаи асосӣ", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("home")).toBeVisible(); // page.tsx
+    await expect(page.getByTestId("home")).toBeVisible();
     await expect(page.getByRole("heading", { name: /22 конвенсия/ })).toBeVisible();
-    // layout.tsx — навбари болои умумӣ дар ҳама саҳифаҳо ҳаст
     await expect(page.getByRole("link", { name: "Next.js 16 Lab" })).toBeVisible();
   });
 });
 
-// ─────────────────────────── Ҳолати Махсус ───────────────────────────
 test.describe("Ҳолати Махсус", () => {
   test("loading.tsx — саҳифаи сует дар охир мундариҷаро нишон медиҳад", async ({ page }) => {
     await page.goto("/slow");
@@ -47,15 +41,12 @@ test.describe("Ҳолати Махсус", () => {
   });
 
   test("default.tsx — слоти @team fallback дорад", async ({ page }) => {
-    // Кушодани мустақими /dashboard/settings default-и children-ро санҷида
-    // ва слоти @team-ро нишон медиҳад (page ё default)
     await page.goto("/dashboard/settings");
     await expect(page.getByTestId("dashboard-layout")).toBeVisible();
     await expect(page.getByTestId("team-settings")).toBeVisible();
   });
 });
 
-// ─────────────────────────── Backend & Server ───────────────────────────
 test.describe("Backend & Server", () => {
   test("route.ts — GET ва POST", async ({ request }) => {
     const get = await request.get("/api/hello?name=Ali");
@@ -79,20 +70,17 @@ test.describe("Backend & Server", () => {
   });
 });
 
-// ─────────────────────────── Мониторинг ───────────────────────────
 test.describe("Мониторинг", () => {
   test("instrumentation-client.ts — дар console чоп мекунад", async ({ page }) => {
     const logs: string[] = [];
     page.on("console", (msg) => logs.push(msg.text()));
     await page.goto("/");
-    // Клик барои сар кардани навигатсия (onRouterTransitionStart)
     await page.getByRole("link", { name: /Blog/ }).click();
     await expect(page.getByTestId("blog-post")).toBeVisible();
     expect(logs.some((l) => l.includes("[instrumentation-client]"))).toBeTruthy();
   });
 });
 
-// ─────────────────────────── Намунаи Роутинг ───────────────────────────
 test.describe("Намунаи Роутинг", () => {
   test("[slug] — роути динамикӣ", async ({ page }) => {
     await page.goto("/blog/hello-world");
@@ -102,32 +90,31 @@ test.describe("Намунаи Роутинг", () => {
 
   test("(marketing) — гурӯҳ ба URL дохил намешавад", async ({ page }) => {
     await page.goto("/about");
-    await expect(page).toHaveURL(/\/about$/); // на /marketing/about
+    await expect(page).toHaveURL(/\/about$/);
     await expect(page.getByTestId("marketing-layout")).toBeVisible();
     await expect(page.getByTestId("about")).toBeVisible();
   });
 
   test("@team — роути параллелӣ (ду слот)", async ({ page }) => {
     await page.goto("/dashboard");
-    await expect(page.getByTestId("dashboard")).toBeVisible(); // slot children
-    await expect(page.getByTestId("team-slot")).toBeVisible(); // slot @team
+    await expect(page.getByTestId("dashboard")).toBeVisible();
+    await expect(page.getByTestId("team-slot")).toBeVisible();
   });
 
   test("(.)photo — интерсепт: модал ҳангоми клики нарм", async ({ page }) => {
     await page.goto("/feed");
     await page.getByRole("link", { name: "#1" }).click();
-    await expect(page.getByTestId("photo-modal")).toBeVisible(); // модал!
+    await expect(page.getByTestId("photo-modal")).toBeVisible();
     await expect(page).toHaveURL(/\/feed\/photo\/1$/);
   });
 
   test("(.)photo — кушодани мустақим саҳифаи пурраро медиҳад", async ({ page }) => {
     await page.goto("/feed/photo/2");
-    await expect(page.getByTestId("photo-page")).toBeVisible(); // саҳифаи пурра
+    await expect(page.getByTestId("photo-page")).toBeVisible();
     await expect(page.getByTestId("photo-modal")).toHaveCount(0);
   });
 });
 
-// ─────────────────────────── Дигар Конвенсия ───────────────────────────
 test.describe("Дигар Конвенсия", () => {
   test("public/ — расми статикӣ бор мешавад", async ({ page, request }) => {
     await page.goto("/");
@@ -151,7 +138,6 @@ test.describe("Дигар Конвенсия", () => {
   });
 });
 
-// ─────────────────────────── Route Segment Config ───────────────────────────
 test.describe("Route Segment Config", () => {
   test("blog/[slug] эзоҳи revalidate-ро нишон медиҳад", async ({ page }) => {
     await page.goto("/blog/hello-world");

@@ -1,6 +1,5 @@
 import { Pill } from "@/components/ui";
 
-// URL: /dashboard — ин слоти пинҳонии `children` аст.
 export default function DashboardPage() {
   return (
     <div data-testid="dashboard">

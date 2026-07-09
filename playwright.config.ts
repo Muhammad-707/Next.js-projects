@@ -1,7 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Конфигуратсияи Playwright.
-// webServer худкор лоиҳаро build ва start мекунад, баъд тестҳо иҷро мешаванд.
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -12,8 +10,6 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [
-    // channel: "chrome" браузери системавии Chrome-ро истифода мебарад
-    // (ба боркунии алоҳидаи браузер ниёз нест).
     { name: "chrome", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
   ],
   webServer: {

@@ -1,5 +1,3 @@
-// loading.tsx — UI-и фаврии боркунӣ дар асоси React Suspense. Ҳангоми streaming
-// шудани мундариҷаи роут (масалан /slow) худкор нишон дода мешавад.
 export default function Loading() {
   return (
     <div data-testid="loading" className="flex flex-col items-center justify-center py-24">

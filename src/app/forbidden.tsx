@@ -1,7 +1,5 @@
 import { BackLink } from "@/components/ui";
 
-// forbidden.tsx — ҳангоми даъвати forbidden() нишон дода мешавад. Next.js коди
-// ҳолати 403 бармегардонад. (experimental: authInterrupts)
 export default function Forbidden() {
   return (
     <div data-testid="forbidden" className="py-20 text-center">

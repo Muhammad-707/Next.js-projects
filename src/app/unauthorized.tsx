@@ -1,7 +1,5 @@
 import { BackLink, Pill } from "@/components/ui";
 
-// unauthorized.tsx — ҳангоми даъвати unauthorized() нишон дода мешавад. Next.js
-// коди ҳолати 401 бармегардонад. (experimental: authInterrupts)
 export default function Unauthorized() {
   return (
     <div data-testid="unauthorized" className="py-20 text-center">
