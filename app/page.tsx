@@ -5,8 +5,6 @@ import EditTodoModal from "./edit-todo-modal";
 import TodoInfoModal from "./todo-info-modal";
 import { getTodos, imageUrl } from "./lib/todos";
 
-// The todo list lives in an external API, so it must be fetched on every request
-// instead of being prerendered at build time.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {

@@ -33,7 +33,6 @@ export async function getTodos(): Promise<Todo[]> {
   }
 }
 
-// The API answers with 200 and `data: null` when the todo does not exist.
 export async function getTodo(id: number): Promise<Todo | null> {
   try {
     const res = await api.get(`/api/to-dos/${id}`);
@@ -53,7 +52,6 @@ export async function createTodo(
     const formData = new FormData();
     formData.append("Name", name);
     formData.append("Description", description);
-    // The API rejects a todo that comes without at least one image.
     images.forEach((image) => formData.append("Images", image));
 
     await api.post("/api/to-dos", formData);
@@ -78,7 +76,6 @@ export async function deleteTodo(id: number) {
   }
 }
 
-// Images cannot be changed through `editTodo`, they have their own endpoints.
 export async function addTodoImages(todoId: number, images: File[]) {
   try {
     const formData = new FormData();

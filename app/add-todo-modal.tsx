@@ -58,7 +58,6 @@ export default function AddTodoModal() {
                 <label className="mb-1.5 block text-sm font-medium text-slate-700">
                   Images
                 </label>
-                {/* The API rejects a todo that comes without at least one image. */}
                 <input
                   type="file"
                   name="images"

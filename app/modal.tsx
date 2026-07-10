@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-// Rendered into <body> because a card with a CSS transform becomes the
-// containing block for `position: fixed`, which would trap the overlay inside it.
 export default function Modal({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 

@@ -10,7 +10,6 @@ import {
   deleteTodoImage,
 } from "./lib/todos";
 
-// Lets the info modal load a single todo (GET /api/to-dos/{todoId}) on open.
 export async function loadTodo(id: number) {
   return getTodo(id);
 }

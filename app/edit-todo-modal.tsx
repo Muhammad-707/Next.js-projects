@@ -60,8 +60,6 @@ export default function EditTodoModal({ todo }: { todo: Todo }) {
             </div>
           </form>
 
-          {/* Images have their own endpoints, so they are managed outside the
-              form that updates the name and the description. */}
           <div className="px-6 pt-4 pb-6">
             <label className="mb-1.5 block text-sm font-medium text-slate-700">
               Images
