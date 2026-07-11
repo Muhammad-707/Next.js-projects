@@ -1,1 +1,62 @@
-{}
+{
+  "bugatti-chiron-super-sport": {
+    "name": "Alexandre Prevot",
+    "sourceUrl": "https://www.flickr.com/photos/32569229@N06/53933596176",
+    "license": "CC BY-SA 2.0"
+  },
+  "ferrari-sf90-stradale": {
+    "name": "Alexandre Prevot",
+    "sourceUrl": "https://www.flickr.com/photos/32569229@N06/52349154267",
+    "license": "CC BY-SA 2.0"
+  },
+  "lamborghini-revuelto": {
+    "name": "Rutger van der Maar",
+    "sourceUrl": "https://www.flickr.com/photos/83468718@N06/54013719934",
+    "license": "CC BY 2.0"
+  },
+  "mercedes-amg-g63": {
+    "name": "peterolthof",
+    "sourceUrl": "https://www.flickr.com/photos/61768986@N02/27510929288",
+    "license": "CC BY-ND 2.0"
+  },
+  "bmw-m8-competition": {
+    "name": "Alexandre Prevot",
+    "sourceUrl": "https://www.flickr.com/photos/32569229@N06/52502025936",
+    "license": "CC BY-SA 2.0"
+  },
+  "ducati-panigale-v4-sp2": {
+    "name": "desmodex",
+    "sourceUrl": "https://www.flickr.com/photos/55679727@N08/26587304718",
+    "license": "CC BY-SA 2.0"
+  },
+  "bmw-m-1000-rr": {
+    "name": "driver Photographer",
+    "sourceUrl": "https://www.flickr.com/photos/72334647@N03/52089045373",
+    "license": "CC BY-SA 2.0"
+  },
+  "kawasaki-ninja-h2r": {
+    "name": "big-ashb",
+    "sourceUrl": "https://www.flickr.com/photos/26673904@N00/23415033632",
+    "license": "CC BY 2.0"
+  },
+  "riva-100-corsaro": {
+    "name": "rocketvox_",
+    "sourceUrl": "https://www.flickr.com/photos/12582858@N00/1138944485",
+    "license": "CC BY-SA 2.0"
+  },
+  "azimut-grande-27-metri": {
+    "name": "Tony Fischer Photography",
+    "sourceUrl": "https://www.flickr.com/photos/22714323@N06/2735734552",
+    "license": "CC BY 2.0"
+  },
+  "gulfstream-g700": {
+    "name": "Aircaft @ Gloucestershire Airport By James",
+    "sourceUrl": "https://www.flickr.com/photos/95512093@N05/36554237352",
+    "license": "CC BY-SA 2.0"
+  },
+  "bombardier-global-7500": {
+    "name": "Aircaft @ Gloucestershire Airport By James",
+    "sourceUrl": "https://www.flickr.com/photos/95512093@N05/51978289213",
+    "license": "CC BY-SA 2.0"
+  }
+}
