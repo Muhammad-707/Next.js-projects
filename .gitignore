@@ -42,3 +42,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# leftovers from the pre-move layout (safe to delete)
+/apex-keel/
+/concours/

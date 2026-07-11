@@ -41,6 +41,16 @@ function candidates(url) {
   return [`${flickr[1]}_k.jpg`, `${flickr[1]}_h.jpg`, `${flickr[1]}_b.jpg`, url];
 }
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Anonymous Openverse access is rate-limited; bursts trigger a Cloudflare challenge. */
+async function politeFetch(url, attempt = 1) {
+  await wait(1500 * attempt);
+  const response = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (response.status === 200 || attempt >= 3) return response;
+  return politeFetch(url, attempt + 1);
+}
+
 async function search(query) {
   const url = new URL('https://api.openverse.org/v1/images/');
   url.search = new URLSearchParams({
@@ -52,7 +62,7 @@ async function search(query) {
     mature: 'false',
   }).toString();
 
-  const response = await fetch(url, { headers: { 'User-Agent': UA } });
+  const response = await politeFetch(url);
   if (!response.ok) throw new Error(`Openverse ${response.status}`);
 
   const { results = [] } = await response.json();
