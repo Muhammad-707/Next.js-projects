@@ -17,6 +17,7 @@ const OUT_DIR = path.join(process.cwd(), 'public', 'images');
 const CREDITS = path.join(OUT_DIR, 'credits.json');
 const UA = 'ApexAndKeel/1.0 (editorial demo; contact: owner@example.com)';
 const MIN_WIDTH = 1000;
+const SEARCH_DELAY = 20_000;
 
 /** Search terms per machine, most specific first. */
 const QUERIES = {
@@ -29,7 +30,7 @@ const QUERIES = {
   'bmw-m-1000-rr': ['BMW M 1000 RR', 'BMW S1000RR'],
   'kawasaki-ninja-h2r': ['Kawasaki Ninja H2R', 'Kawasaki Ninja H2'],
   'riva-100-corsaro': ['Riva yacht', 'motor yacht Riva'],
-  'azimut-grande-27-metri': ['Azimut yacht', 'motor yacht Azimut'],
+  'azimut-grande-27-metri': ['Azimut Grande', 'Azimut yacht', 'motor yacht', 'superyacht'],
   'gulfstream-g700': ['Gulfstream G650', 'Gulfstream jet'],
   'bombardier-global-7500': ['Bombardier Global 7500', 'Bombardier Global Express'],
 };
@@ -43,11 +44,16 @@ function candidates(url) {
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Anonymous Openverse access is rate-limited; bursts trigger a Cloudflare challenge. */
+/**
+ * Anonymous Openverse access is heavily rate-limited and bursts trigger a Cloudflare
+ * challenge, so queries are spaced out and backed off. (The `size`/`aspect_ratio` filters
+ * require an API key, so the filtering below is done client-side instead.)
+ */
 async function politeFetch(url, attempt = 1) {
-  await wait(1500 * attempt);
+  await wait(attempt === 1 ? SEARCH_DELAY : SEARCH_DELAY * 2 * attempt);
   const response = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (response.status === 200 || attempt >= 3) return response;
+  if (response.status === 200 || attempt >= 4) return response;
+  process.stdout.write(`  (${response.status} — backing off)\n`);
   return politeFetch(url, attempt + 1);
 }
 
@@ -56,10 +62,7 @@ async function search(query) {
   url.search = new URLSearchParams({
     q: query,
     license_type: 'commercial', // no NonCommercial licences
-    aspect_ratio: 'wide',
-    size: 'large',
-    page_size: '40',
-    mature: 'false',
+    page_size: '20',
   }).toString();
 
   const response = await politeFetch(url);
@@ -67,22 +70,36 @@ async function search(query) {
 
   const { results = [] } = await response.json();
 
-  return results.filter(
-    (item) =>
+  // Openverse falls back to loose matches, so require the title to actually mention the
+  // machine — otherwise a search for a yacht can return a photograph of a monkey valley.
+  const keywords = query.toLowerCase().split(/\s+/).filter((word) => word.length > 2);
+
+  return results.filter((item) => {
+    const title = (item.title ?? '').toLowerCase();
+    return (
       item.width >= MIN_WIDTH &&
       item.width > item.height &&
+      keywords.some((word) => title.includes(word)) &&
       // Wikimedia's robot policy forbids automated downloads; honour it and use other hosts.
-      !/(^|\.)wikimedia\.org$/.test(new URL(item.url).hostname),
-  );
+      !/(^|\.)wikimedia\.org$/.test(new URL(item.url).hostname)
+    );
+  });
 }
 
 async function download(item) {
   for (const candidate of candidates(item.url)) {
-    const response = await fetch(candidate, { headers: { 'User-Agent': UA } });
-    if (!response.ok) continue;
-    const buffer = Buffer.from(await response.arrayBuffer());
-    if (buffer.length < 40_000) continue; // a thumbnail slipped through
-    return buffer;
+    try {
+      const response = await fetch(candidate, {
+        headers: { 'User-Agent': UA },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!response.ok) continue;
+      const buffer = Buffer.from(await response.arrayBuffer());
+      if (buffer.length < 40_000) continue; // a thumbnail slipped through
+      return buffer;
+    } catch {
+      // A flaky host or a missing rendition: try the next candidate.
+    }
   }
   return null;
 }
@@ -101,10 +118,25 @@ async function main() {
   const slugs = only.length > 0 ? only : Object.keys(QUERIES);
 
   for (const slug of slugs) {
+    // Resumable: an existing photo with a credit is left alone.
+    if (credits[slug]) {
+      const exists = await fs
+        .access(path.join(OUT_DIR, `${slug}.jpg`))
+        .then(() => true)
+        .catch(() => false);
+      if (exists) {
+        console.log(`· ${slug}: already on disk`);
+        continue;
+      }
+    }
+
     let saved = false;
 
     for (const query of QUERIES[slug] ?? []) {
-      const results = await search(query).catch(() => []);
+      const results = await search(query).catch((error) => {
+        console.warn(`  search failed for "${query}": ${error.message}`);
+        return [];
+      });
 
       for (const item of results.slice(0, 12)) {
         const buffer = await download(item);
