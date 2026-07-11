@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Apex & Keel
 
-## Getting Started
+Маҷаллаи муҳарририи сезабона (en / ru / tj) дар бораи мошинҳои истисноӣ — гиперкарҳо,
+супербайкҳо, яхтаҳо ва ҳавопаймоҳои шахсӣ. Ҳар мақола як файли **MDX дар диск** аст:
+на CMS, на пойгоҳи додаҳо, на сервери коркард. Тамоми сайт ҳангоми `next build` пурра
+статикӣ (SSG) тавлид мешавад.
 
-First, run the development server:
+**Стек:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 (токенҳои `@theme`) ·
+next-intl v4 · next-mdx-remote (RSC) · Shiki · шрифтҳои худмизбон аз `@fontsource`.
+
+---
+
+## Оғоз
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 → /en, /ru, /tj
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Сохтан ва интишор
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build    # ҳамаи саҳифаҳоро пешрендер мекунад (locale × route × slug)
+npm run start    # сервери маҳсулот аз натиҷаи build
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Билд бояд **бидуни ягон хатои type/lint** гузарад ва дар рӯйхати натиҷа ҳеҷ маршрути
+динамикӣ (`ƒ`) набошад — ҳама бояд `●` (SSG) ё `○` (static) бошанд. Агар frontmatter-и
+ягон мақола нодуруст бошад, Zod билдро қасдан меғалтонад.
 
-## Learn More
+Барои интишор (Vercel, Netlify ё ҳар мизбони Node) `npm run build` кофист. Агар калиди
+Unsplash истифода шавад, онро дар танзимоти муҳити мизбон илова кунед.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Илова кардани мақолаи нав
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Файл созед: `content/{locale}/{slug}.mdx` — масалан `content/en/porsche-911-gt3.mdx`.
 
-## Deploy on Vercel
+**Slug байни забонҳо муштарак аст.** Ҳамон номи файл дар `en`, `ru` ва `tj` = ҳамон
+мақола, барои ҳамин ивазкунандаи забон шуморо дар ҳамон мақола нигоҳ медорад.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```yaml
+---
+title: "Porsche 911 GT3"          # номи мақола
+kicker: "Санҷиши трек"            # эйброуи кӯтоҳи моно (болои сарлавҳа)
+dek: "Як ҷумла — стендфирст."     # тавсиф; дар корт ва дар <meta description>
+category: "cars"                  # cars | motorcycles | yachts | jets
+brand: "Porsche"
+model: "911 GT3"
+year: 2022
+price: 170000                     # USD, рақам — вобаста ба забон форматбандӣ мешавад
+hue: 20                           # 0–360, ранги плитаи силуэти захиравӣ
+date: 2026-05-01                  # санаи нашр
+updated: 2026-05-12               # ихтиёрӣ
+tags: ["track", "flat-six"]
+featured: true                    # ихтиёрӣ — дар саҳифаи асосӣ намоиш меёбад
+draft: false                      # true = дар билди маҳсулот дохил намешавад
+image:
+  query: "Porsche 911 GT3"        # дархости ҷустуҷӯи Unsplash (агар фаъол бошад)
+  alt: "Тавсифи alt барои сурат"
+specs:                            # қиматҳо бетарафи забон — рақам + воҳид
+  - { labelKey: "power", value: "510 hp" }
+  - { labelKey: "topSpeed", value: "318 km/h" }
+  - { labelKey: "accel", value: "3.4 s (0–100)" }
+---
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`labelKey` бояд яке аз калидҳои фазои номии `specs` дар файлҳои паём бошад: `power`,
+`topSpeed`, `accel`, `engine`, `weight`, `length`, `guests`, `range`, `crew`, `cabin`,
+`price`. **Қимат** дар frontmatter мемонад, **тамға** тарҷума мешавад.
+
+Дар матни MDX ин компонентҳо дастрасанд: `<SpecPlate />`, `<Note>`, `<Figure>`,
+`<Callout type="info|warn">`, `<Gallery>`, блокҳои код ва ҷадвалҳои GFM.
+
+### Агар тарҷума набошад
+
+Агар мақола дар `en` бошад, вале дар `ru`/`tj` не — саҳифа боз ҳам сохта мешавад: матни
+англисӣ нишон дода мешавад ва дар боло огоҳии тарҷумашуда пайдо мешавад («ҳанӯз тарҷума
+нашудааст — асли англисӣ нишон дода мешавад»). Ҳеҷ гоҳ 404 намедиҳад.
+
+---
+
+## Илова кардани сатри интерфейс
+
+Сатрҳои интерфейс дар `messages/en.json`, `messages/ru.json` ва `messages/tj.json`
+ҳастанд (танҳо интерфейс — матни мақолаҳо дар MDX аст). Калидро **ба ҳар се файл**
+илова кунед; сипас `t('namespace.key')` ба туфайли `global.d.ts` типнок мешавад.
+Барои шумора ICU-plural истифода баред (русӣ шаклҳои one/few/many/other мехоҳад).
+
+## Илова кардани забони нав
+
+1. `src/i18n/routing.ts` → локалро ба `locales` илова кунед.
+2. `messages/{locale}.json` созед (нусхаи `en.json`-ро тарҷума кунед).
+3. `content/{locale}/` созед — мақолаҳои мавҷуднабуда ба англисӣ бармегарданд.
+4. Шрифтҳо дар `src/app/[locale]/layout.tsx` аллакай Кириллро дар бар мегиранд.
+
+---
+
+## Суратҳо — се дараҷа
+
+Резолвер: `src/lib/images.ts` + компоненти `<VehicleImage>`.
+
+1. **Сурати шахсии шумо ҳамеша ғолиб аст.** Файлро ба
+   `public/images/{slug}.jpg|jpeg|png|webp|avif` гузоред — вай худкор гирифта мешавад.
+2. **Unsplash (API-и расмӣ, ихтиёрӣ).** Дар `.env.local`:
+
+   ```bash
+   UNSPLASH_ACCESS_KEY=your_access_key
+   ```
+
+   Ҳангоми билд сурат аз рӯи `image.query` гирифта, дар `.unsplash-cache.json` кэш
+   мешавад (дар git нест, то билдҳо детерминистӣ ва аз ҳадди дархост эмин бошанд).
+   Мувофиқи қоидаҳои Unsplash сайт **атрибутсия** (номи суратгир + «on Unsplash», бо
+   параметрҳои UTM) нишон медиҳад ва endpoint-и `download_location`-ро мезанад. Ин
+   барои истифодаи намоишӣ/маълумотист; барои истифодаи тиҷоратӣ литсензияро тасдиқ
+   кунед ё суратҳои худро гузоред.
+3. **Плитаи силуэт** — агар калид набошад ё ҷустуҷӯ натиҷа надиҳад. Градиенти аз рӯи
+   `hue` ранггирифта, тӯри ченкунӣ ва силуэти хаттии категория. Ин ҳолати пешфарз аст
+   ва бояд қасдан ва зебо намояд — на сурати шикаста.
+
+---
+
+## Сохтори лоиҳа
+
+```
+content/{en,ru,tj}/*.mdx     мақолаҳо
+messages/*.json              сатрҳои интерфейс
+src/i18n/                    routing, navigation, request (next-intl)
+src/lib/posts.ts             қабати мундариҷа (fs + gray-matter + zod)
+src/lib/images.ts            резолвери сурат (се дараҷа)
+src/components/              Header, PostCard, SpecPlate, TableOfContents, …
+src/proxy.ts                 middleware-и next-intl (дар Next 16 ном proxy.ts аст)
+```
+
+RSS барои ҳар забон дар `/{locale}/rss.xml`, инчунин `sitemap.xml` (бо алтернативаҳои
+ҳар се забон) ва `robots.txt`. Мавзӯи торик/равшан бо синфи `.light` дар `<html>` кор
+мекунад ва дар `localStorage('ak-theme')` нигоҳ дошта мешавад; скрипти хурди дарунӣ дар
+`<head>` онро пеш аз рангкунӣ мехонад, то ярқиши мавзӯъ набошад.

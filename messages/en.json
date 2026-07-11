@@ -1,0 +1,146 @@
+{
+  "site": {
+    "name": "Apex & Keel",
+    "wordmarkA": "Apex",
+    "wordmarkB": "Keel",
+    "tagline": "A field notebook of exceptional machines",
+    "description": "An editorial register of exceptional machines built since 2020 — hypercars, superbikes, yachts and private jets. Measured, photographed, written down.",
+    "titleTemplate": "%s — Apex & Keel"
+  },
+  "nav": {
+    "home": "Home",
+    "register": "Register",
+    "cars": "Cars",
+    "motorcycles": "Motorcycles",
+    "yachts": "Yachts",
+    "jets": "Jets",
+    "about": "Colophon",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "locale": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "toDark": "Switch to the vault",
+    "toLight": "Switch to the showroom"
+  },
+  "home": {
+    "eyebrow": "Est. 2026 — Issue No. 01",
+    "headlinePre": "Some machines are",
+    "headlineAccent": "arguments",
+    "headlinePost": "made of metal.",
+    "lede": "We drive them, board them, measure them and write them down. No press releases, no horsepower worship — only the machines that were worth the engineering that went into them.",
+    "cta": "Open the register",
+    "ctaSecondary": "Read the colophon",
+    "featuredEyebrow": "Lot of the issue",
+    "disciplinesEyebrow": "The four disciplines",
+    "disciplinesTitle": "Land, sea and air",
+    "registerEyebrow": "The register",
+    "registerTitle": "Everything in the catalogue",
+    "registerLede": "Twelve machines, measured to the same standard.",
+    "viewAll": "See the full register"
+  },
+  "blog": {
+    "eyebrow": "The register",
+    "title": "Every machine on file",
+    "lede": "Filter the catalogue by discipline, tag or plain text.",
+    "search": "Search the register",
+    "searchPlaceholder": "Bugatti, W16, superyacht…",
+    "allCategories": "All disciplines",
+    "allTags": "All tags",
+    "clear": "Clear filters",
+    "results": "{count, plural, =0 {No entries} one {# entry} other {# entries}}",
+    "emptyTitle": "Nothing matches that.",
+    "emptyBody": "No entry in the register answers to those filters. Loosen one and try again.",
+    "count": "{count, plural, =0 {No articles} one {# article} other {# articles}}"
+  },
+  "categories": {
+    "cars": {
+      "label": "Cars",
+      "blurb": "Hypercars and grand tourers — the machines where a decade of engineering is spent on the last two tenths of a second."
+    },
+    "motorcycles": {
+      "label": "Motorcycles",
+      "blurb": "Superbikes with racing homologation papers and street plates — the most honest power-to-weight ratios on earth."
+    },
+    "yachts": {
+      "label": "Yachts",
+      "blurb": "Motor yachts where a hull, a shipyard and a joinery shop have to agree on what beauty means."
+    },
+    "jets": {
+      "label": "Jets",
+      "blurb": "Ultra-long-range business jets — the only machines here whose real specification is measured in time zones."
+    }
+  },
+  "specs": {
+    "power": "Power",
+    "topSpeed": "Top speed",
+    "accel": "0–100 km/h",
+    "engine": "Engine",
+    "weight": "Weight",
+    "length": "Length",
+    "guests": "Guests",
+    "range": "Range",
+    "crew": "Crew",
+    "cabin": "Cabin",
+    "price": "Price",
+    "plate": "Specification"
+  },
+  "post": {
+    "readingTime": "{count, plural, one {# min read} other {# min read}}",
+    "publishedOn": "Published",
+    "updatedOn": "Updated",
+    "toc": "On this page",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "translationMissing": "Not translated yet — showing the English original.",
+    "related": "Also in this discipline",
+    "photoBy": "Photo by {name} on Unsplash",
+    "plateNote": "Silhouette plate — no photograph on file.",
+    "lot": "Lot",
+    "notes": "Notes",
+    "backToRegister": "Back to the register",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "tags": {
+    "eyebrow": "Tag",
+    "title": "Tagged “{tag}”",
+    "lede": "Everything in the register filed under this tag.",
+    "all": "All tags"
+  },
+  "about": {
+    "eyebrow": "Colophon",
+    "title": "How this is made",
+    "lede": "Apex & Keel is a static publication. There is no database, no CMS and no server doing work while you read — every page you see was printed at build time.",
+    "stackTitle": "The press",
+    "stackBody": "Next.js 16 (App Router, fully pre-rendered), TypeScript, Tailwind CSS v4 with CSS-native design tokens, and next-intl for English, Russian and Tajik. Articles are MDX files on disk, validated against a Zod schema — a malformed spec plate fails the build rather than reaching you.",
+    "typeTitle": "The type",
+    "typeBody": "Display is Cormorant Garamond, a high-contrast serif in the Garamond tradition. Body copy is Manrope. Data, labels and eyebrows are set in JetBrains Mono, uppercase, widely tracked. All three are self-hosted and carry full Cyrillic.",
+    "imagesTitle": "The photography",
+    "imagesBody": "Where a photograph exists on file, it is used. Where the Unsplash API is configured, an editorial photograph is fetched at build time and credited to its photographer. Where neither exists, we draw the machine instead: a tinted studio plate with its silhouette, its wordmark and its lot number. A missing photograph should still look deliberate.",
+    "licenceTitle": "Licensing",
+    "licenceBody": "Unsplash imagery is used here for reference and demonstration under the Unsplash API guidelines, with attribution and download tracking. Anyone running this publication commercially should confirm licensing with the rights holder or supply their own photography."
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search…",
+    "noResults": "No results"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "colophon": "Colophon",
+    "rss": "RSS",
+    "builtWith": "Set in Cormorant Garamond, Manrope and JetBrains Mono. Printed statically.",
+    "disciplines": "Disciplines",
+    "publication": "Publication"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "No such lot",
+    "body": "This page is not in the register. It may have been withdrawn before the sale.",
+    "cta": "Return to the register"
+  }
+}

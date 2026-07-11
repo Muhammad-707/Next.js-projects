@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# build-time Unsplash response cache
+.unsplash-cache.json
+
 # vercel
 .vercel
 
